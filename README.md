@@ -8,13 +8,13 @@ Chrome 可选：应用左下角连接 Chrome → 准备扩展 → chrome://exten
 
 ## 构建与测试
 macOS 14+，Xcode Command Line Tools、Python3，Apple 芯片/Intel 通用构建：
-\`\`\`bash
+```bash
 mkdir -p work output
 python3 tools/guide.py
 RELAY_STAGE="$PWD/work/DMG" zsh tools/mac.sh
 open "work/DMG/对话接力.app"
-\`\`\`
-完整构建（Apple Silicon Mac，Node20+、网络）：\`zsh tools/rebuild.zsh\` 拉取并校验 Go1.27.5、依赖、编译本地签名未公证 DMG 与 Windows 10/11 x64 ZIP。Windows 需 Edge WebView2 Evergreen Runtime。测试：\`node --test src/Tests/core.test.cjs\`。
+```
+完整构建（Apple Silicon Mac，Node20+、网络）：`zsh tools/rebuild.zsh` 拉取并校验 Go1.27.5、依赖、编译本地签名未公证 DMG 与 Windows 10/11 x64 ZIP。Windows 需 Edge WebView2 Evergreen Runtime。测试：`node --test src/Tests/core.test.cjs`。
 项目结构：src/Web 通用界面，src/Chrome 扩展，src/Sources Swift 宿主，src/Windows Go 宿主，tools 构建脚本。Go 依赖与校验见 go.mod/go.sum；安装包应保留脚本生成的 ThirdPartyNotices。公开源码不含可执行文件。
 
 ## 隐私及限制
