@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "对话接力",
+  "version": "1.1.0",
+  "description": "把当前 ChatGPT 或 Gemini 对话交给本机的「对话接力」，也能接收待发送的草稿。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzMSHJXAvt3npFd5vKG2QVDH3FSP25J84dfzx7dzd7Sfo6Kx03W6a8J9wRKRp27/+48BRD+fiArty2QZEZktSQdsQlGPHKsqq07q2TChVsxehxTkMO/cblztD2IQmtxvMQktO8My9TTnCqvrqwB5Yz12NnBsMNA94X3W/MPH65Gf8BBsZ86yYHTq9xBf1YJLtuvMzHPej6Xa7wmYAVJqJPC6Jt3vSIV3Ss9cB1vTFBUf34Rp8IUVtmpFQZ0glsIExaod5iL1ujDNeUHb/S3webLCrDRSkm6KSFVMkbTct25DVFahzUm8VuO6hdjD2jOt4b2mmF7lZqW1AE8dq8nF4NwIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icons": {
+    "16": "16.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "action": {
+    "default_title": "把此页交给「对话接力」",
+    "default_icon": {
+      "16": "16.png",
+      "48": "48.png",
+      "128": "128.png"
+    }
+  }
+}

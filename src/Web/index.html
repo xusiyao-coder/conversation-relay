@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>对话接力</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <header class="brand"><img src="logo.png" alt=""><h1>对话接力</h1>
+    <button class="symbol" id="refresh" title="刷新对话　⌘R" aria-label="刷新" data-icon="sync"></button>
+  </header>
+  <div class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="搜索对话标题" aria-label="搜索对话标题"><kbd>⌘F</kbd></div>
+  <div class="tabs" id="filters" aria-label="筛选来源"></div>
+  <div id="list"></div>
+  <button id="notice" hidden></button>
+  <div class="asidefoot">
+    <button id="import"><span data-icon="paste"></span>导入对话<kbd>⌘N</kbd></button>
+    <button id="connect"><span data-icon="plug"></span><span id="connection">连接 Chrome</span><span class="indicator"></span></button>
+  </div>
+</aside>
+<main>
+  <div id="title">
+    <div id="source"></div>
+    <div class="details"><h2 id="titletext">选择要继续的对话</h2><div id="subtitle">仅在本机整理对话</div></div>
+    <button class="symbol" id="save" title="导出接力草稿　Markdown" data-icon="download" aria-label="导出草稿"></button>
+    <button class="symbol" id="help" title="使用帮助" data-icon="help" aria-label="使用帮助"></button>
+  </div>
+  <div id="context">
+    <div class="line scopebar">
+      <div class="scopefield"><span data-icon="layers"></span><select aria-label="带走的对话范围" id="scope">
+        <option value="balanced">首尾优先</option><option value="all">完整对话</option><option value="recent">最近三轮</option>
+      </select><span data-icon="down"></span></div>
+      <div id="scopeinfo"></div>
+      <button id="preview"><span data-icon="edit"></span><span id="previewlabel">预览与编辑</span></button>
+    </div>
+    <div id="thread"></div>
+    <button id="jump" hidden title="回到最新消息" data-icon="arrowdown"></button>
+  </div>
+  <div id="empty" hidden></div>
+  <div id="compose">
+    <div class="line destline"><strong>接力到</strong><div id="targets"></div></div>
+    <div class="request">
+      <textarea id="instruction" aria-label="下一步要求" placeholder="接下来想做什么？留空即可从上次停下的地方继续。" maxlength="30000"></textarea>
+      <div class="line action">
+        <button id="folder" hidden title="可为 Codex 选择工作目录"><span data-icon="folder"></span><span id="foldername">选择目录</span></button>
+        <button id="nofolder" class="symbol" hidden title="取消目录" data-icon="x"></button>
+        <span id="info"></span>
+        <button id="copy" title="复制接力草稿"><span data-icon="copy"></span>复制</button>
+        <button class="primary" id="send" title="将草稿带到目标　⌘回车"><span id="buttontext">继续</span><span data-icon="arrow"></span></button>
+      </div>
+    </div>
+    <div class="fine" id="fine"><span data-icon="shield"></span><span id="hint">只准备草稿，由你确认发送</span></div>
+  </div>
+</main>
+
+<dialog id="dialog">
+  <div class="dtitle"><h2></h2><button class="symbol" id="close" data-icon="x" title="关闭"></button></div>
+  <div id="importpanel" class="panel">
+    <div class="line"><span>对话来源</span><select id="importsource"><option value="gpt">ChatGPT 网页</option><option value="gemini">Gemini 网页</option><option value="antigravity">Antigravity</option><option value="codex">Codex</option><option value="paste">其他文本</option></select>
+    <button id="openfile"><span data-icon="folder"></span>从文件读取</button></div>
+    <textarea id="pastearea" placeholder="粘贴一段或多轮对话，支持复制的网页文字和接力草稿。"></textarea>
+    <div class="line actions"><button id="clipboard"><span data-icon="paste"></span>读取剪贴板</button><small>只保留到退出应用</small><button class="primary" id="usepaste">导入</button></div>
+  </div>
+  <div id="editpanel" class="panel">
+    <p>下面是将带到目标端的全部文字。你可以补充细节，或删去不需要分享的内容。</p>
+    <textarea id="draft" spellcheck="false"></textarea>
+    <div class="line actions"><button id="reset">恢复自动生成</button><small id="draftsize"></small><button class="primary" id="apply">使用这份草稿</button></div>
+  </div>
+  <div id="connectpanel" class="panel">
+    <p>在 Chrome 打开 ChatGPT 和 Gemini 的对话后，可以在这里选择标签页，或点浏览器工具栏中的「对话接力」。</p>
+    <ol>
+      <li>点下方的「准备扩展」，访达会选中「浏览器扩展」文件夹。</li>
+      <li>在 Chrome 的 <b>扩展程序</b> 页面（<code>chrome://extensions</code>）打开「开发者模式」。</li>
+      <li>点「加载已解压的扩展程序」，选择「浏览器扩展」文件夹。回到这里点「检查连接」。</li>
+    </ol>
+    <div class="tip">只匹配 chatgpt.com 和 gemini.google.com。连接后显示这些标签页的标题，选中时读取已加载的文字。未连接也可以导入粘贴的内容。</div>
+    <div class="line actions"><span id="connstate"></span><button id="check">检查连接</button><button class="primary" id="install">准备扩展<span data-icon="external"></span></button></div>
+  </div>
+  <div id="helppanel" class="panel">
+    <p><b>01　选一段对话</b></p><p>直接选左侧的本机记录，或者在网页复制对话，切回来按 ⌘V。安装 Chrome 扩展后，可以直接选已打开的网页。网页和本机索引可能只包含部分文字。</p>
+    <p><b>02　决定带走什么</b></p><p>默认在约 1.4 万字符内保留首个问题和最近的进展。可改成全文或近三轮。用「预览与编辑」检查敏感信息，或导出 Markdown 以便以后继续。</p>
+    <p><b>03　到目标里继续</b></p><p>选目标后按 ⌘ 回车，核对草稿再发送。网页没连扩展或内容过长时，用 ⌘V 粘贴。带有接力标记的历史会自动展开，之后可以再次转接。</p>
+    <div class="tip">不自动发送。图片、附件、工具状态和账号记忆不会转移。内容将交给选中的应用或网页，目标可能保存草稿。工作目录请在目标中核对。</div>
+    <div class="line actions"><span id="problems"></span><button id="moreconnect">网页连接<span data-icon="external"></span></button></div>
+  </div>
+  <div id="warning" hidden></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="core.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body></html>
